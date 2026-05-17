@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -11,99 +12,62 @@ import lombok.experimental.Accessors;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
-/**
- * <p>
- * 
- * </p>
- *
- * @author 虎哥
- * @since 2021-12-22
- */
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("tb_shop")
+@Schema(description = "商铺实体")
 public class Shop implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    /**
-     * 主键
-     */
     @TableId(value = "id", type = IdType.AUTO)
+    @Schema(description = "主键", example = "1")
     private Long id;
 
-    /**
-     * 商铺名称
-     */
+    @Schema(description = "商铺名称", example = "103茶餐厅")
     private String name;
 
-    /**
-     * 商铺类型的id
-     */
+    @Schema(description = "商铺类型 ID", example = "1")
     private Long typeId;
 
-    /**
-     * 商铺图片，多个图片以','隔开
-     */
+    @Schema(description = "商铺图片，多个图片以逗号隔开")
     private String images;
 
-    /**
-     * 商圈，例如陆家嘴
-     */
+    @Schema(description = "商圈，例如陆家嘴", example = "大关")
     private String area;
 
-    /**
-     * 地址
-     */
+    @Schema(description = "地址", example = "金华路锦昌文华苑29号")
     private String address;
 
-    /**
-     * 经度
-     */
+    @Schema(description = "经度", example = "120.149192")
     private Double x;
 
-    /**
-     * 维度
-     */
+    @Schema(description = "纬度", example = "30.316078")
     private Double y;
 
-    /**
-     * 均价，取整数
-     */
+    @Schema(description = "均价，取整数", example = "80")
     private Long avgPrice;
 
-    /**
-     * 销量
-     */
+    @Schema(description = "销量")
     private Integer sold;
 
-    /**
-     * 评论数量
-     */
+    @Schema(description = "评论数量")
     private Integer comments;
 
-    /**
-     * 评分，1~5分，乘10保存，避免小数
-     */
+    @Schema(description = "评分，1~5分，乘10保存避免小数", example = "47")
     private Integer score;
 
-    /**
-     * 营业时间，例如 10:00-22:00
-     */
+    @Schema(description = "营业时间", example = "10:00-22:00")
     private String openHours;
 
-    /**
-     * 创建时间
-     */
+    @Schema(description = "创建时间")
     private LocalDateTime createTime;
 
-    /**
-     * 更新时间
-     */
+    @Schema(description = "更新时间")
     private LocalDateTime updateTime;
 
-
     @TableField(exist = false)
+    @Schema(description = "距离（米），GEO 查询时动态计算，非数据库字段")
     private Double distance;
 }
