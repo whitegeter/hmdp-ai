@@ -21,6 +21,15 @@ spring:
           max-idle: 10
           min-idle: 1
           max-wait: 3s
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: root
+    password: 1234
+    listener:
+      simple:
+        acknowledge-mode: auto
+        prefetch: 1
   jackson:
     default-property-inclusion: non_null # JSON处理时忽略非空字段
 mybatis-plus:

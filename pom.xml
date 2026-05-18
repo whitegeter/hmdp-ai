@@ -57,6 +57,11 @@
             <artifactId>hutool-all</artifactId>
             <version>5.8.27</version>
         </dependency>
+        <!--rabbitmq-->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-amqp</artifactId>
+        </dependency>
         <!--redisson-->
         <dependency>
             <groupId>org.redisson</groupId>
